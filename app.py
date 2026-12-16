@@ -20,7 +20,7 @@ st.set_page_config(
 )
 
 st.title("Sistem Penghitungan dan Pelacakan Kendaraan")
-st.caption("YOLOv8m • Pelacakan kendaraan • Line Crossing • Evaluasi MOTA dan IDF1")
+st.caption("YOLOv8m • OC-SORT • Line Crossing • Evaluasi MOTA dan IDF1")
 
 
 @st.cache_resource
@@ -29,7 +29,8 @@ def load_model():
 
 
 def signed_distance(point, p1, p2):
-    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+    dx = p2[0] - p1[0]
+    dy = p2[1] - p1[1]
     length = math.hypot(dx, dy)
     if length == 0:
         raise ValueError("Titik garis tidak boleh sama.")
@@ -42,10 +43,10 @@ def box_corners(box):
 
 
 def get_box_side(box, p1, p2, deadband):
-    distances = [signed_distance(pt, p1, p2) for pt in box_corners(box)]
-    if all(d > deadband for d in distances):
+    distances = [signed_distance(point, p1, p2) for point in box_corners(box)]
+    if all(value > deadband for value in distances):
         return 1
-    if all(d < -deadband for d in distances):
+    if all(value < -deadband for value in distances):
         return -1
     return 0
 
@@ -93,4 +94,3 @@ def read_ground_truth(uploaded_zip):
         "car": "mobil",
         "motorcycle": "motor",
         "motorbike": "motor",
-        "mobil": "mobil",
