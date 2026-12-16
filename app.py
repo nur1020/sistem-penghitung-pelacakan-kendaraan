@@ -296,7 +296,7 @@ if video_file and st.button("Mulai deteksi, tracking, dan counting", type="prima
 
             cv2.line(frame, p1, p2, (0, 255, 0), 4)
             cv2.putText(
-                frame, "Garis", (p1[0], max(25, p1[1] - 10)),
+                frame, "Garis Hitung", (p1[0], max(25, p1[1] - 10)),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2
             )
 
@@ -381,12 +381,41 @@ if video_file and st.button("Mulai deteksi, tracking, dan counting", type="prima
             f"{time.time() - start_time:.1f} detik."
         )
 
+        # Bagian hasil penghitungan: angka hanya berasal dari line crossing.
+        st.subheader("Hasil Penghitungan Kendaraan")
+        st.caption("Metode penghitungan: Garis Hitung (Line Crossing)")
+
+        st.info(
+            "Penghitungan kendaraan dilakukan berdasarkan garis hitung "
+            "(counting line) virtual yang telah ditentukan pada video. "
+            "Kendaraan hanya akan tercatat apabila memenuhi kondisi melewati "
+            "garis tersebut. Oleh karena itu, jumlah kendaraan yang dihitung "
+            "dapat berbeda dengan jumlah kendaraan yang terlihat atau berhasil "
+            "dilacak pada video."
+        )
+
         col1, col2, col3 = st.columns(3)
         col1.metric("Sepeda motor", counts["motor"])
         col2.metric("Mobil", counts["mobil"])
         col3.metric("Total kendaraan", counts["motor"] + counts["mobil"])
 
-        st.subheader("Video hasil deteksi dan pelacakan")
+        st.divider()
+
+        # Bagian hasil pelacakan: menampilkan objek, bounding box, ID, dan kategori.
+        st.subheader("Hasil Pelacakan Kendaraan")
+        st.caption("Metode deteksi dan pelacakan: YOLOv8m + OC-SORT")
+
+        st.write(
+            "Bagian ini menampilkan kendaraan yang terdeteksi dan dilacak "
+            "pada setiap frame video. Bounding box menunjukkan posisi kendaraan, "
+            "ID menunjukkan identitas objek selama proses pelacakan, sedangkan "
+            "label menunjukkan jenis kendaraan yang terdeteksi."
+        )
+        st.caption(
+            "Garis berwarna hijau pada video merupakan garis hitung virtual "
+            "yang digunakan sebagai acuan dalam proses penghitungan kendaraan."
+        )
+
         with st.spinner("Mengonversi video agar kompatibel dengan browser..."):
             h264_path = convert_video_to_h264(output_mp4v)
 
