@@ -94,3 +94,4 @@ def read_ground_truth(uploaded_zip):
         "car": "mobil",
         "motorcycle": "motor",
         "motorbike": "motor",
+    }
