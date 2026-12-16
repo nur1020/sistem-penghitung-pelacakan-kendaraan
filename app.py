@@ -17,13 +17,6 @@ st.set_page_config(page_title="Sistem Penghitungan dan Pelacakan Kendaraan",
 st.title("Sistem Penghitungan dan Pelacakan Kendaraan")
 st.caption("YOLOv8m • OC-SORT • Line Crossing • Evaluasi MOTA dan IDF1")
 
-st.warning(
-    "Pemrosesan video 132 MB dengan YOLOv8m dan imgsz 960 dapat melebihi "
-    "batas memori/waktu Streamlit Cloud gratis. Uji terlebih dahulu dengan "
-    "video pendek atau gunakan komputer lokal. Jangan menganggap hasil "
-    "parsial sebagai hasil penelitian."
-)
-
 @st.cache_resource
 def load_model():
     return YOLO("yolov8m.pt")
