@@ -1,4 +1,6 @@
 streamlit
-ultralytics
+ultralytics>=8.4.63
 opencv-python-headless
 numpy
+pandas
+motmetrics
