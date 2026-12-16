@@ -110,7 +110,7 @@ def evaluate_tracking(pred, gt):
     return summary
 
 video_file = st.file_uploader("Unggah video kendaraan", type=["mp4","mov","avi","m4v"])
-gt_file = st.file_uploader("Unggah ground truth (opsional)", type=["zip"])
+gt_file = st.file_uploader("Unggah ground truth untuk metrik evaluasi (opsional)", type=["zip"])
 
 with st.expander("Pengaturan sistem", expanded=False):
     conf = st.number_input("Confidence", 0.05, 0.95, 0.25, 0.05)
